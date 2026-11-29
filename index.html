@@ -167,12 +167,15 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
     <tbody>
       <tr><td data-l="Piece">System 2 → System 1 plan channel</td><td data-l="What">Schema-validated plans, replanning after failure, stale-plan rejection</td><td data-l="Status"><span class="tag ok">Verified live</span></td></tr>
       <tr><td data-l="Piece">Molmo2-ER at 4-bit</td><td data-l="What">About 4.8 GB and 1.3 s per query on the shared GPU</td><td data-l="Status"><span class="tag ok">Measured</span></td></tr>
+      <tr><td data-l="Piece">Language to motion</td><td data-l="What">Live Basler frame → Molmo point → 3D lift → collision-checked IK → Drake → Isaac Sim arm moved, both models on one 16 GB GPU</td><td data-l="Status"><span class="tag">Simulation</span></td></tr>
+      <tr><td data-l="Piece">Molmo yes/no checks</td><td data-l="What">Real frames: 9/9 true positives, 0/6 true negatives, so classical measurements decide</td><td data-l="Status"><span class="tag ok">Measured</span></td></tr>
       <tr><td data-l="Piece">Isaac Sim digital twin</td><td data-l="What">Mirrors live teleoperation</td><td data-l="Status"><span class="tag ok">Built</span></td></tr>
       <tr><td data-l="Piece">Drake QP control layer</td><td data-l="What">One reference source at a time, joint and rate limits</td><td data-l="Status"><span class="tag">Hardware, limited scope</span></td></tr>
       <tr><td data-l="Piece">Kalman estimator for fine alignment</td><td data-l="What">Fuses kinematic motion with gated captures; cut the 95th-percentile captures needed from 13 to 6</td><td data-l="Status"><span class="tag">Simulation</span></td></tr>
       <tr><td data-l="Piece">Coarse-to-fine handoff</td><td data-l="What">Detector lock, feature error, margin, angle band, arm settled</td><td data-l="Status"><span class="tag dz">Designed</span></td></tr>
       <tr><td data-l="Piece">ACT coarse reach</td><td data-l="What">Trained on public example tasks so far; cell-specific training in progress</td><td data-l="Status"><span class="tag dz">In progress</span></td></tr>
       <tr><td data-l="Piece">Tactile sensing at the gripper</td><td data-l="What">Contact, in-hand offset and slip for pin insertion; added after the vision scaffold is proven</td><td data-l="Status"><span class="tag dz">Planned</span></td></tr>
+      <tr><td data-l="Piece">PCB tilt platform</td><td data-l="What">3-DoF yaw, pitch and roll stage that orients the board and gives the fixed camera a better view of the holes</td><td data-l="Status"><span class="tag dz">Designing</span></td></tr>
     </tbody>
   </table>
   </div>
