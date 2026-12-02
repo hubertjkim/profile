@@ -112,9 +112,10 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
     <div>
       <strong>Autonomous Layup Cell</strong>
       <ul>
+        <li>Research role: tested the core ideas early and failed fast on the prototype cell, so the factory integration team could anticipate failure modes and plan mitigations before deployment.</li>
         <li>Sub-millimeter placement on contoured 3D surfaces (within 10 mil, about 250 µm) with a coarse-to-fine pipeline: CAD-derived deterministic paths for coarse motion, classical image processing on a 2.5-mil optical system for the fine correction.</li>
         <li>Three collaborative industrial robots in a shared envelope, with collision-free coordinated motion from offline trajectory planning.</li>
-        <li>Built the Python HMI bridging offline planners and real-time robot controllers over TCP/IP. This work moved me from hardware into middleware.</li>
+        <li>Built the Python HMI bridging offline planners and real-time robot controllers over TCP/IP, with a handshake contract, heartbeat and watchdog across the controllers and peripherals, so coordination did not depend on any one controller's restrictions. This work moved me from hardware into middleware.</li>
         <li>About 30% shorter process time through offline programming of motion configuration and reachability; measurement error bounded with GR&amp;R studies; led root-cause analysis on pick-and-place failures.</li>
         <li>Moving the cell into production with the manual-process teams (3 of the 4 patents).</li>
       </ul>
@@ -144,7 +145,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
   <h2>Home Robot Cell: a VLM-planned cell designed for precision</h2>
   <div class="grid2">
     <div>
-      <p>Vision-language models and learned policies plan and act at a few hertz, typically with centimeter-level error. Precise tasks need millimeters. This self-funded cell, built on personal time and equipment, is where I work on closing that gap. The target task is automated PCBA: aligning a through-hole component's pins over the board and inserting them.</p>
+      <p>Vision-language models and learned policies plan and act at a few hertz, typically with centimeter-level error. Precise tasks need millimeters. This self-funded cell, built on personal time and equipment, is where I work on closing that gap. It is localized by design: fitted to one task family, its sensors and its tolerances, with precision measured against independent ground truth, rather than one generalized policy. The target task is automated PCBA: aligning a through-hole component's pins over the board and inserting them.</p>
       <p>A UFactory xArm Lite 6 with GELLO teleoperation, a fixed Basler camera and a wrist RealSense D435i run on one 16 GB GPU. Molmo2-ER acts as System 2: it plans and points, but never commands the arm. A behavior-tree System 1 handles precision, timing and safety checks; controller limits and the e-stop sit below it.</p>
       <p>Each major part (vision-language model, policy, planner, detector) sits behind a defined interface, so it can be swapped as new models come out. Stack: ROS 2, ZMQ, Docker, Drake QP, LeRobot ACT, Isaac Sim, py_trees.</p>
     </div>
