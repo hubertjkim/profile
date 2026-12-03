@@ -70,6 +70,8 @@ li{margin:4px 0}
 .st{width:100%;border-collapse:collapse;font-size:15px;margin-top:22px}
 .st th,.st td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .st th{font-weight:700;border-bottom:1px solid var(--ink)}
+.st tr.g th{padding-top:18px;border-bottom:1px solid var(--ink);font-size:15px}
+.st tr.g .k{display:inline-block;min-width:5.2em;font-weight:700}
 .tag{display:inline-block;padding:1px 8px;font-size:13px;font-weight:700;white-space:nowrap;border:1px solid currentColor}
 .tag.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tag.dz{color:var(--mut)}
@@ -92,8 +94,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
     <p class="role">Robotics integration engineer. I work on the layer between a robot's plan and its hardware: sensing, state estimation and control for precision manipulation.</p>
     <ul class="proof" aria-label="Highlights">
       <li>3-robot industrial cell, GE Aerospace Research</li>
-      <li>About 250 µm placement</li>
-      <li>About 30% shorter process time</li>
+      <li>Work object under 8 sq. in.</li>
+      <li>Sub-mm vision, ~1 mm placement</li>
       <li>4 filed patents</li>
     </ul>
     <p class="lede">At GE Aerospace Research I take a three-robot collaborative cell from hardware through middleware toward factory deployment. Separately, on my own time and equipment, I'm building a home robot cell where a vision-language model plans and a System 1 layer I design turns those plans into precise motion.</p>
@@ -108,15 +110,15 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 <section class="band" id="experience"><div class="in">
   <h2>Experience</h2>
   <div class="job">
-    <div><h3>GE Aerospace Research</h3><div class="meta">Automation and integration engineer<br>Niskayuna, NY · Aug 2022 – present<br>Co-inventor on 4 filed patents</div></div>
+    <div><h3>GE Aerospace Research</h3><div class="meta">Lead Engineer, Mechatronics<br>Apr 2025 – present<br>Research Engineer, Mechatronics<br>Aug 2022 – Apr 2025<br>Niskayuna, NY · Co-inventor on 4 filed patents</div></div>
     <div>
       <strong>Autonomous Layup Cell</strong>
       <ul>
         <li>Research role: tested the core ideas early and failed fast on the prototype cell, so the factory integration team could anticipate failure modes and plan mitigations before deployment.</li>
-        <li>Sub-millimeter placement on contoured 3D surfaces (within 10 mil, about 250 µm) with a coarse-to-fine pipeline: CAD-derived deterministic paths for coarse motion, classical image processing on a 2.5-mil optical system for the fine correction.</li>
-        <li>Three collaborative industrial robots in a shared envelope, with collision-free coordinated motion from offline trajectory planning.</li>
+        <li>Coarse-to-fine pipeline: CAD-derived deterministic paths for coarse motion, classical image processing on a 2.5-mil optical system for the fine correction. Sub-millimeter vision measurement; placement within 40 mil (about 1 mm) on contoured 3D surfaces.</li>
+        <li>Three collaborative industrial robots working on one confined work object under 8 sq. in. The small target, not the cell's envelope, set the accuracy and collision-avoidance requirements; coordinated, collision-free motion came from offline trajectory planning.</li>
         <li>Built the Python HMI bridging offline planners and real-time robot controllers over TCP/IP, with a handshake contract, heartbeat and watchdog across the controllers and peripherals, so coordination did not depend on any one controller's restrictions. This work moved me from hardware into middleware.</li>
-        <li>About 30% shorter process time through offline programming of motion configuration and reachability; measurement error bounded with GR&amp;R studies; led root-cause analysis on pick-and-place failures.</li>
+        <li>Bounded measurement error with GR&amp;R studies; led root-cause analysis on pick-and-place failures.</li>
         <li>Moving the cell into production with the manual-process teams (3 of the 4 patents).</li>
       </ul>
       <p style="margin:14px 0 0"><strong>Confined-space inspection robot</strong></p>
@@ -143,6 +145,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 
 <section class="band plane" id="cell"><div class="in">
   <h2>Home Robot Cell: a VLM-planned cell designed for precision</h2>
+  <p class="meta" style="margin:-8px 0 18px">Self-funded independent R&amp;D, personal time and equipment · Sep 2025 – present</p>
   <div class="grid2">
     <div>
       <p>Vision-language models and learned policies plan and act at a few hertz, typically with centimeter-level error. Precise tasks need millimeters. This self-funded cell, built on personal time and equipment, is where I work on closing that gap. It is localized by design: fitted to one task family, its sensors and its tolerances, with precision measured against independent ground truth, rather than one generalized policy. The target task is automated PCBA: aligning a through-hole component's pins over the board and inserting them.</p>
@@ -157,26 +160,34 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
         <li class="layer me"><span class="k">L2</span><span>Primitive</span><span class="w">Action chunk, servo step, estimator <span class="sr">(my focus)</span></span></li>
         <li class="layer me"><span class="k">L1</span><span>Control</span><span class="w">QP / MPC, joint and rate limits <span class="sr">(my focus)</span></span></li>
         <li class="layer"><span class="k">L0</span><span>Safety</span><span class="w">Controller limits, e-stop</span></li>
+        <li class="layer"><span class="k">HW</span><span>Hardware</span><span class="w">Arm, cameras, PCB platform, simulation twin</span></li>
       </ol>
-      <p class="legend" aria-hidden="true"><i></i>My focus: System 1</p>
+      <p class="legend" aria-hidden="true"><i></i>My focus: System 1. The status table below uses the same layers.</p>
     </div>
   </div>
   <div class="scroll">
   <table class="st">
-    <caption class="sr">Status of each part of the Home Robot Cell</caption>
+    <caption class="sr">Status of each part of the Home Robot Cell, grouped by layer</caption>
     <thead><tr><th scope="col">Piece</th><th scope="col">What it does</th><th scope="col">Status</th></tr></thead>
     <tbody>
-      <tr><td data-l="Piece">System 2 → System 1 plan channel</td><td data-l="What">Schema-validated plans, replanning after failure, stale-plan rejection</td><td data-l="Status"><span class="tag ok">Verified live</span></td></tr>
+      <tr class="g"><th colspan="3" scope="colgroup"><span class="k">L4</span> Plan: System 2</th></tr>
       <tr><td data-l="Piece">Molmo2-ER at 4-bit</td><td data-l="What">About 4.8 GB and 1.3 s per query on the shared GPU</td><td data-l="Status"><span class="tag ok">Measured</span></td></tr>
-      <tr><td data-l="Piece">Language to motion</td><td data-l="What">Live Basler frame → Molmo point → 3D lift → collision-checked IK → Drake → Isaac Sim arm moved, both models on one 16 GB GPU</td><td data-l="Status"><span class="tag">Simulation</span></td></tr>
       <tr><td data-l="Piece">Molmo yes/no checks</td><td data-l="What">Real frames: 9/9 true positives, 0/6 true negatives, so classical measurements decide</td><td data-l="Status"><span class="tag ok">Measured</span></td></tr>
-      <tr><td data-l="Piece">Isaac Sim digital twin</td><td data-l="What">Mirrors live teleoperation</td><td data-l="Status"><span class="tag ok">Built</span></td></tr>
-      <tr><td data-l="Piece">Drake QP control layer</td><td data-l="What">One reference source at a time, joint and rate limits</td><td data-l="Status"><span class="tag">Hardware, limited scope</span></td></tr>
-      <tr><td data-l="Piece">Kalman estimator for fine alignment</td><td data-l="What">Fuses kinematic motion with gated captures; cut the 95th-percentile captures needed from 13 to 6</td><td data-l="Status"><span class="tag">Simulation</span></td></tr>
+      <tr class="g"><th colspan="3" scope="colgroup"><span class="k">L4 → L3</span> Plan to skill</th></tr>
+      <tr><td data-l="Piece">System 2 → System 1 plan channel</td><td data-l="What">Schema-validated plans, replanning after failure, stale-plan rejection</td><td data-l="Status"><span class="tag ok">Verified live</span></td></tr>
+      <tr class="g"><th colspan="3" scope="colgroup"><span class="k">L3</span> Skill</th></tr>
       <tr><td data-l="Piece">Coarse-to-fine handoff</td><td data-l="What">Detector lock, feature error, margin, angle band, arm settled</td><td data-l="Status"><span class="tag dz">Designed</span></td></tr>
+      <tr class="g"><th colspan="3" scope="colgroup"><span class="k">L2</span> Primitive</th></tr>
       <tr><td data-l="Piece">ACT coarse reach</td><td data-l="What">Trained on public example tasks so far; cell-specific training in progress</td><td data-l="Status"><span class="tag dz">In progress</span></td></tr>
-      <tr><td data-l="Piece">Tactile sensing at the gripper</td><td data-l="What">Contact, in-hand offset and slip for pin insertion; added after the vision scaffold is proven</td><td data-l="Status"><span class="tag dz">Planned</span></td></tr>
+      <tr><td data-l="Piece">Kalman estimator for fine alignment</td><td data-l="What">Fuses kinematic motion with gated captures; cut the 95th-percentile captures needed from 13 to 6</td><td data-l="Status"><span class="tag">Simulation</span></td></tr>
+      <tr class="g"><th colspan="3" scope="colgroup"><span class="k">L1</span> Control</th></tr>
+      <tr><td data-l="Piece">Drake QP control layer</td><td data-l="What">One reference source at a time, joint and rate limits</td><td data-l="Status"><span class="tag">Hardware, limited scope</span></td></tr>
+      <tr class="g"><th colspan="3" scope="colgroup"><span class="k">L4 → L1</span> End to end</th></tr>
+      <tr><td data-l="Piece">Language to motion</td><td data-l="What">Live Basler frame → Molmo point → 3D lift → collision-checked IK → Drake → Isaac Sim arm moved, both models on one 16 GB GPU</td><td data-l="Status"><span class="tag">Simulation</span></td></tr>
+      <tr class="g"><th colspan="3" scope="colgroup"><span class="k">HW</span> Hardware</th></tr>
+      <tr><td data-l="Piece">Isaac Sim digital twin</td><td data-l="What">Mirrors live teleoperation</td><td data-l="Status"><span class="tag ok">Built</span></td></tr>
       <tr><td data-l="Piece">PCB tilt platform</td><td data-l="What">3-DoF yaw, pitch and roll stage that orients the board and gives the fixed camera a better view of the holes</td><td data-l="Status"><span class="tag dz">Designing</span></td></tr>
+      <tr><td data-l="Piece">Bottom camera under the PCB</td><td data-l="What">Sees pin tips against the open through-holes after first contact</td><td data-l="Status"><span class="tag dz">Planned</span></td></tr>
     </tbody>
   </table>
   </div>
