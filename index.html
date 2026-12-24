@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hubert Kim, Ph.D.</title>
 <meta name="description" content="Hubert Kim, Ph.D. Robotics integration engineer working on sensing, estimation and control for precision manipulation.">
-<meta property="og:title" content="Hubert Kim, Ph.D. · Robotics Integration Engineer">
+<meta property="og:title" content="Hubert Kim, Ph.D. · Robotics Engineer, Manipulation Integration &amp; Control">
 <meta property="og:description" content="Sensing, estimation and control for precision manipulation: the layer between robot plans and hardware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,14 +91,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 <header class="band hero"><div class="in">
   <div class="txt">
     <h1>Hubert Kim, Ph.D.</h1>
-    <p class="role">Robotics integration engineer. I work on the layer between a robot's plan and its hardware: sensing, state estimation and control for precision manipulation.</p>
+    <p class="role">Robotics Engineer, Manipulation Integration &amp; Control. I own the path from a plan or a learned policy's output to precise motion on a real robot.</p>
     <ul class="proof" aria-label="Highlights">
       <li>3-robot industrial cell, GE Aerospace Research</li>
       <li>Work object under 8 sq. in.</li>
-      <li>Sub-mm vision, ~1 mm placement</li>
+      <li>~1 mil/pixel vision, ~40 mil placement</li>
       <li>4 filed patents</li>
     </ul>
-    <p class="lede">At GE Aerospace Research I take a three-robot collaborative cell from hardware through middleware toward factory deployment. Separately, on my own time and equipment, I'm building a home robot cell where a vision-language model plans and a System 1 layer I design turns those plans into precise motion.</p>
+    <p class="lede">At GE Aerospace Research I take a three-robot collaborative cell from hardware through middleware toward factory deployment. Separately, on my own time and equipment, I'm building a home robot cell where a vision-language model plans and the control layer I design turns those plans into precise motion. I treat learned and model-based methods as partners: a learned policy for coarse motion, model-based estimation and control for the last millimeter.</p>
     <div class="links"><a href="Resume.pdf">Resume (PDF)</a><a href="#cell">Home Robot Cell</a><a href="mailto:jk.hubert.k@gmail.com">Email</a><a href="https://github.com/hubertjkim">GitHub</a><a href="https://www.linkedin.com/in/hubertjkim">LinkedIn</a></div>
   </div>
   <div class="fig-wrap">
@@ -112,18 +112,20 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
   <div class="job">
     <div><h3>GE Aerospace Research</h3><div class="meta">Lead Engineer, Mechatronics<br>Apr 2025 – present<br>Research Engineer, Mechatronics<br>Aug 2022 – Apr 2025<br>Niskayuna, NY · Co-inventor on 4 filed patents</div></div>
     <div>
-      <strong>Autonomous Layup Cell</strong>
+      <strong>Robotics Layup</strong>
+      <p class="meta" style="margin:2px 0 0">Multi-robot precision handling of compliant material for high-mix, low-volume production</p>
       <ul>
-        <li>Research role: tested the core ideas early and failed fast on the prototype cell, so the factory integration team could anticipate failure modes and plan mitigations before deployment.</li>
-        <li>Coarse-to-fine pipeline: CAD-derived deterministic paths for coarse motion, classical image processing on a 2.5-mil optical system for the fine correction. Sub-millimeter vision measurement; placement within 40 mil (about 1 mm) on contoured 3D surfaces.</li>
-        <li>Three collaborative industrial robots working on one confined work object under 8 sq. in. The small target, not the cell's envelope, set the accuracy and collision-avoidance requirements; coordinated, collision-free motion came from offline trajectory planning.</li>
-        <li>Built the Python HMI bridging offline planners and real-time robot controllers over TCP/IP, with a handshake contract, heartbeat and watchdog across the controllers and peripherals, so coordination did not depend on any one controller's restrictions. This work moved me from hardware into middleware.</li>
-        <li>Bounded measurement error with GR&amp;R studies; led root-cause analysis on pick-and-place failures.</li>
-        <li>Moving the cell into production with the manual-process teams (3 of the 4 patents).</li>
+        <li>Fail fast, then hand over: tested the core ideas on the prototype cell early, so each failure mode was found in research and the factory integration team could plan its mitigation before deployment.</li>
+        <li>Root cause before tuning: set the CTQs first, then placed an optical checkpoint (~1 mil/pixel) at each process stage to image the gripper marker and the part and find which stage added the most variance. It showed an ~18 mil shift at pickup.</li>
+        <li>Two fixes, one per error type: GR&amp;R showed that CAD-to-Path planning alone had reached its limit, so an in-situ optical correction was added at placement. Total accumulated placement error: ~40 mil.</li>
+        <li>Coarse-to-fine: deterministic CAD-derived coarse paths, then stop-and-capture fine correction with classical image processing. The lesson: a model-free loop detects feature drift, but it cannot estimate through it.</li>
+        <li>Handshake contract: host and local controllers watch each other's heartbeat, local leaves raise standby or fault instead of halting, and the cell tells the operator why it stopped, which also isolates each fault to one link while debugging.</li>
+        <li>Multi-controller layer: ABB MultiMove could not coordinate an IRC5 with an OmniCore controller, so I built a middle layer that runs the handshake between the two controllers' CAD-to-Path processes and routes the same orchestration to real or virtual controllers.</li>
+        <li>Oversee, don't replace: the HMI oversees the robot controllers instead of replacing them, so a field integrator can adapt it. Field deployment is ongoing (3 of the 4 patents).</li>
       </ul>
       <p style="margin:14px 0 0"><strong>Confined-space inspection robot</strong></p>
       <ul>
-        <li>Prototyped a confined-space inspection robot that keeps its structural rigidity, and built a pixel-segmentation pipeline to measure its deflection (1 of the 4 patents).</li>
+        <li>Measured structural deflection and vibration from camera images, giving ground truth for control tuning (1 of the 4 patents).</li>
       </ul>
     </div>
   </div>
@@ -162,7 +164,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
         <li class="layer"><span class="k">L0</span><span>Safety</span><span class="w">Controller limits, e-stop</span></li>
         <li class="layer"><span class="k">HW</span><span>Hardware</span><span class="w">Arm, cameras, PCB platform, simulation twin</span></li>
       </ol>
-      <p class="legend" aria-hidden="true"><i></i>My focus: System 1. The status table below uses the same layers.</p>
+      <p class="legend" aria-hidden="true"><i></i>My focus: action interface and control. The status table below uses the same layers.</p>
     </div>
   </div>
   <div class="scroll">
