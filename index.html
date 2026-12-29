@@ -98,7 +98,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
       <li>~1 mil/pixel vision, ~40 mil placement</li>
       <li>4 filed patents</li>
     </ul>
-    <p class="lede">At GE Aerospace Research I take a three-robot collaborative cell from hardware through middleware toward factory deployment. Separately, on my own time and equipment, I'm building a home robot cell where a vision-language model plans and the control layer I design turns those plans into precise motion. I treat learned and model-based methods as partners: a learned policy for coarse motion, model-based estimation and control for the last millimeter.</p>
+    <p class="lede">At GE Aerospace Research I take a three-robot collaborative cell from hardware through middleware toward factory deployment. Separately, on my own time and equipment, I'm building a home robot cell where a vision-language model plans and the control layer I design turns those plans into precise motion. I treat learned and model-based methods as partners: a learned policy for coarse motion, model-based estimation and control for the last millimeter. I pair hands-on hardware (end effectors, actuators, bus debugging) with a software stack I design and review through Claude Code agents, so one engineer covers hardware, controller and code.</p>
     <div class="links"><a href="Resume.pdf">Resume (PDF)</a><a href="#cell">Home Robot Cell</a><a href="mailto:jk.hubert.k@gmail.com">Email</a><a href="https://github.com/hubertjkim">GitHub</a><a href="https://www.linkedin.com/in/hubertjkim">LinkedIn</a></div>
   </div>
   <div class="fig-wrap">
@@ -115,14 +115,14 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
       <strong>Robotics Layup</strong>
       <p class="meta" style="margin:2px 0 0">Multi-robot precision handling of compliant material for high-mix, low-volume production</p>
       <ul>
-        <li>Fail fast, then hand over: tested the core ideas on the prototype cell early, so each failure mode was found in research and the factory integration team could plan its mitigation before deployment.</li>
-        <li>Root cause before tuning: set the CTQs first, then placed an optical checkpoint (~1 mil/pixel) at each process stage to image the gripper marker and the part and find which stage added the most variance. It showed an ~18 mil shift at pickup.</li>
-        <li>Two fixes, one per error type: GR&amp;R showed that CAD-to-Path planning alone had reached its limit, so an in-situ optical correction was added at placement. Total accumulated placement error: ~40 mil.</li>
-        <li>Coarse-to-fine, kept semi-static: coarse paths came from CAD-to-Path in the vendor's simulation environment, planned at the kinematics level. Fine correction stopped the arm before each capture, so a reactive position-based visual servo with classical image processing replaced dynamic feature tracking. It is reactive, not model-based control. The lesson: a model-free loop detects feature drift, but it cannot estimate through it.</li>
-        <li>Decouple instead of modeling everything: a self-aligning end effector with its own controller, decoupled from the robot loop and designed in order (observability, then controllability, then stability); and tension control across several grippers to handle compliant material in 2D, instead of complex simulation or multi-DoF sensing.</li>
         <li>Handshake contract: host and local controllers watch each other's heartbeat, local leaves raise standby or fault instead of halting, and the cell tells the operator why it stopped, which also isolates each fault to one link while debugging.</li>
         <li>Multi-controller layer: ABB MultiMove could not coordinate an IRC5 with an OmniCore controller, so I built a middle layer that runs the handshake between the two controllers' CAD-to-Path processes and routes the same orchestration to real or virtual controllers.</li>
         <li>Oversee, don't replace: the HMI oversees the robot controllers instead of replacing them, so a field integrator can adapt it. Field deployment is ongoing (3 of the 4 patents).</li>
+        <li>Coarse-to-fine, kept semi-static: coarse paths came from CAD-to-Path in the vendor's simulation environment, planned at the kinematics level. Fine correction stopped the arm before each capture, so a reactive position-based visual servo with classical image processing replaced dynamic feature tracking. It is reactive, not model-based control. The lesson: a model-free loop detects feature drift, but it cannot estimate through it.</li>
+        <li>Decouple instead of modeling everything: a self-aligning end effector with its own controller, decoupled from the robot loop and designed in order (observability, then controllability, then stability); and tension control across several grippers to handle compliant material in 2D, instead of complex simulation or multi-DoF sensing.</li>
+        <li>Root cause before tuning: set the CTQs first, then placed an optical checkpoint (~1 mil/pixel) at each process stage to image the gripper marker and the part and find which stage added the most variance. It showed an ~18 mil shift at pickup.</li>
+        <li>Two fixes, one per error type: GR&amp;R showed that CAD-to-Path planning alone had reached its limit, so an in-situ optical correction was added at placement. Total accumulated placement error: ~40 mil.</li>
+        <li>Fail fast, then hand over: tested the core ideas on the prototype cell early, so each failure mode was found in research and the factory integration team could plan its mitigation before deployment.</li>
       </ul>
       <p style="margin:14px 0 0"><strong>Confined-space inspection robot</strong></p>
       <ul>
@@ -141,7 +141,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
   <div class="job">
     <div><h3>NYU Tandon</h3><div class="meta">Dynamical Systems Laboratory, B.S. research<br>2013 – 2015</div></div>
     <div><ul>
-      <li>Frequency-domain system identification and impedance analysis of ionic polymer-metal composites; improved energy-harvesting power delivery by more than 60% through impedance matching.</li>
+      <li>Frequency-domain system identification and impedance analysis of a smart-material actuator; improved energy-harvesting power delivery by more than 60% through impedance matching.</li>
     </ul></div>
   </div>
 </div></section>
@@ -154,6 +154,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
       <p>Vision-language models and learned policies plan and act at a few hertz, typically with centimeter-level error. Precise tasks need millimeters. This self-funded cell, built on personal time and equipment, is where I work on closing that gap. It is localized by design: fitted to one task family, its sensors and its tolerances, with precision measured against independent ground truth, rather than one generalized policy. The target task is automated PCBA: aligning a through-hole component's pins over the board and inserting them.</p>
       <p>A UFactory xArm Lite 6 with GELLO teleoperation, a fixed Basler camera and a wrist RealSense D435i run on one 16 GB GPU. Molmo2-ER acts as System 2: it plans and points, but never commands the arm. A behavior-tree System 1 handles precision, timing and safety checks; controller limits and the e-stop sit below it.</p>
       <p>Each major part (vision-language model, policy, planner, detector) sits behind a defined interface, so it can be swapped as new models come out. Stack: ROS 2, ZMQ, Docker, Drake QP, LeRobot ACT, Isaac Sim, py_trees.</p>
+      <p>Rules, review and safety for agent-built code: Claude Code agents build the cell, one per container (ROS 2, Drake, ACT), and a host agent plans and reviews. Agents talk only through task files, one agent works each task, no result is approved without review, and no agent may write the arm's command channel. Several rules came from real incidents, and hooks check them.</p>
     </div>
     <div>
       <ol class="stack" aria-label="Control layers of the cell, task to safety">
